@@ -57,17 +57,22 @@ public class ActionTriggered : MonoBehaviour
                 if (storySoFar == (int) iTrigger.storyPart)
                 {
                     storySoFar++;
-                    if (sounds.Length > 0)
-                    {
-                        foreach (GameObject sound in sounds)
-                        {
-                            sound.GetComponent<AudioSource>().Stop();
-                            sound.SetActive(false);
-                        }
-                    }
-                    Debug.Log("That's right");
+                    //DeactivateSounds();
                 }
+                DeactivateSounds();
                 _commentsController.PlayComment(amountActionsMade == 1, amountActionsMade == totalAmountOfActions);
+            }
+        }
+    }
+
+    private void DeactivateSounds()
+    {
+        if (sounds.Length > 0)
+        {
+            foreach (GameObject sound in sounds)
+            {
+                sound.GetComponent<AudioSource>().Stop();
+                sound.SetActive(false);
             }
         }
     }
